@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}仪表板 - 车辆管理系统{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="mb-0">
+            <i class="bi bi-speedometer2"></i> 仪表板
+        </h2>
+        <p class="text-muted">欢迎回来，{{ user.get_full_name|default:user.username }}</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="card-text mb-1">车辆总数</p>
+                        <h3 class="card-title mb-0">0</h3>
+                    </div>
+                    <i class="bi bi-car-front-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-light">
+                <a href="{% url 'vehicles:vehicle_list' %}" class="text-white text-decoration-none">
+                    查看详情 <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="card-text mb-1">可用车辆</p>
+                        <h3 class="card-title mb-0">0</h3>
+                    </div>
+                    <i class="bi bi-check-circle-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-light">
+                <a href="{% url 'vehicles:vehicle_list' %}" class="text-white text-decoration-none">
+                    查看详情 <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="card-text mb-1">待处理预约</p>
+                        <h3 class="card-title mb-0">0</h3>
+                    </div>
+                    <i class="bi bi-calendar-check-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-light">
+                <a href="{% url 'reservations:reservation_list' %}" class="text-white text-decoration-none">
+                    查看详情 <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="card bg-warning text-white h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="card-text mb-1">待办事项</p>
+                        <h3 class="card-title mb-0">0</h3>
+                    </div>
+                    <i class="bi bi-exclamation-triangle-fill display-4 opacity-50"></i>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-top border-light">
+                <a href="{% url 'notifications:reminder_list' %}" class="text-white text-decoration-none">
+                    查看详情 <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-calendar3"></i> 近期预约
+                </h5>
+                <a href="{% url 'reservations:reservation_list' %}" class="btn btn-sm btn-outline-primary">
+                    查看全部
+                </a>
+            </div>
+            <div class="card-body">
+                <p class="text-muted text-center py-5">暂无预约记录</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-bell"></i> 近期通知
+                </h5>
+                <a href="{% url 'notifications:notification_list' %}" class="btn btn-sm btn-outline-primary">
+                    查看全部
+                </a>
+            </div>
+            <div class="card-body">
+                <p class="text-muted text-center py-5">暂无通知</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-exclamation-triangle"></i> 待审核违章
+                </h5>
+                <a href="{% url 'violations:violation_list' %}" class="btn btn-sm btn-outline-primary">
+                    查看全部
+                </a>
+            </div>
+            <div class="card-body">
+                <p class="text-muted text-center py-5">暂无待审核违章</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-cash"></i> 待审批报销
+                </h5>
+                <a href="{% url 'budgets:expense_list' %}" class="btn btn-sm btn-outline-primary">
+                    查看全部
+                </a>
+            </div>
+            <div class="card-body">
+                <p class="text-muted text-center py-5">暂无待审批报销</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
