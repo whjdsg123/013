@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}车辆管理系统 - 首页{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg">
+            <div class="card-body text-center py-5">
+                <h1 class="display-4 mb-4">
+                    <i class="bi bi-car-front-fill text-primary"></i>
+                </h1>
+                <h2 class="mb-3">车辆管理系统</h2>
+                <p class="text-muted mb-5">
+                    车辆全流程管理，支持采购、建档、调度使用、报废的线上流转<br>
+                    用车预算管控、违章事故管理、车辆预约、消息通知
+                </p>
+                <div class="d-grid gap-3 col-8 mx-auto">
+                    <a href="{% url 'core:login' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-box-arrow-in-right"></i> 登录系统
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5 g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-car-front display-4 text-primary mb-3"></i>
+                        <h5 class="card-title">车辆全流程管理</h5>
+                        <p class="card-text text-muted small">
+                            支持车辆从采购、建档、调度使用到报废的线上流转
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-cash-stack display-4 text-success mb-3"></i>
+                        <h5 class="card-title">预算管控</h5>
+                        <p class="card-text text-muted small">
+                            按部门自动冻结油费与维修预算，报销时比对剩余额度
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="bi bi-calendar-check display-4 text-info mb-3"></i>
+                        <h5 class="card-title">车辆预约</h5>
+                        <p class="card-text text-muted small">
+                            按职级分级预约公务用车，扫码取车，自动记录里程与时长
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
